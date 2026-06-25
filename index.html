@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Kreatif MPLK Kelas 5 - Asep Suryana, S.Pd.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fcfaf7;
+            color: #1c1917;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+            height: 300px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(231, 229, 228, 0.5);
+        }
+
+        .tab-active {
+            background-color: #1c1917 !important;
+            color: #ffffff !important;
+            box-shadow: 0 12px 20px -8px rgba(28, 25, 23, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .narration-display {
+            line-height: 1.8;
+            letter-spacing: -0.01em;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e7e5e4; border-radius: 10px; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-content {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Header & Profile Area -->
+    <header class="bg-white/70 border-b border-stone-200 sticky top-0 z-50 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-5">
+                <div class="w-14 h-14 bg-stone-900 rounded-2xl flex items-center justify-center text-white text-xl font-extrabold shadow-xl">
+                    AS
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-stone-900 uppercase">MPLK Digital Planner 2026</h1>
+                    <p class="text-xs font-bold text-stone-400 tracking-widest uppercase">SDN 1 Sukapura • Kelas 5 • Asep Suryana, S.Pd.</p>
+                </div>
+            </div>
+            
+            <nav class="flex gap-2 bg-stone-100 p-1.5 rounded-2xl border border-stone-200 overflow-x-auto max-w-full no-scrollbar">
+                <button onclick="updateDisplay(1)" id="tab-1" class="nav-btn px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider tab-active">KONTEN 1</button>
+                <button onclick="updateDisplay(2)" id="tab-2" class="nav-btn px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider text-stone-500 hover:bg-stone-200">KONTEN 2</button>
+                <button onclick="updateDisplay(3)" id="tab-3" class="nav-btn px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider text-stone-500 hover:bg-stone-200">KONTEN 3</button>
+                <button onclick="updateDisplay(4)" id="tab-4" class="nav-btn px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider text-stone-500 hover:bg-stone-200">KONTEN 4</button>
+                <button onclick="updateDisplay(5)" id="tab-5" class="nav-btn px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-wider text-stone-500 hover:bg-stone-200">KONTEN 5</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 mt-10">
+        
+        <!-- Strategic Overview & Introduction -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+            <div class="lg:col-span-4 flex flex-col justify-center">
+                <span class="inline-block px-3 py-1 bg-amber-100 text-amber-700 text-[9px] font-black tracking-[0.2em] rounded-full mb-4 w-max">OVERVIEW STRATEGIS</span>
+                <h2 class="text-4xl font-extrabold text-stone-900 leading-tight mb-6">Menciptakan Jejak Digital Edukasi</h2>
+                <p class="text-stone-500 text-sm leading-relaxed mb-6">
+                    Rencana konten ini dirancang untuk menyeimbangkan lima aspek utama pembelajaran di Kelas 5. Setiap konten memiliki "DNA" unik untuk membangun kepercayaan diri siswa dan kolaborasi tim sejak hari pertama.
+                </p>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-2 h-2 bg-stone-900 rounded-full"></span>
+                        <p class="text-xs font-bold text-stone-700 uppercase">Target: Engagement & Bonding</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="w-2 h-2 bg-stone-900 rounded-full"></span>
+                        <p class="text-xs font-bold text-stone-700 uppercase">Platform: Instagram Reels & TikTok</p>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-8 glass-card rounded-[3rem] p-10 flex items-center justify-center">
+                <div class="chart-container">
+                    <canvas id="dnaChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Production Area -->
+        <div id="content-area" class="animate-content">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Left Column: Storyboard & Script -->
+                <div class="lg:col-span-8 space-y-8">
+                    
+                    <!-- Title Card -->
+                    <div class="bg-white p-10 rounded-[3rem] shadow-sm border border-stone-100">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10">
+                            <div>
+                                <h3 id="display-title" class="text-3xl font-extrabold text-stone-900">Judul Konten</h3>
+                                <p id="display-goal" class="text-stone-400 text-sm font-medium mt-1">Tujuan: Mengenal lingkungan kelas dengan seru.</p>
+                            </div>
+                            <div class="bg-stone-50 px-6 py-3 rounded-2xl border border-stone-100">
+                                <span class="text-[10px] font-black text-stone-400 block uppercase mb-1">Status</span>
+                                <span class="text-xs font-bold text-stone-800 italic">Siap Rekam ⏺️</span>
+                            </div>
+                        </div>
+
+                        <!-- Storyboard Grid -->
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-3 border-b border-stone-50 pb-4">
+                                <span class="text-lg">🎬</span>
+                                <h4 class="font-black text-xs uppercase tracking-widest text-stone-800">Visual Storyboard</h4>
+                            </div>
+                            <div id="storyboard-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Dynamic Items -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Naration Card (The Teleprompter) -->
+                    <div class="bg-stone-900 p-12 rounded-[3.5rem] shadow-2xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-8 opacity-10 transform group-hover:scale-110 transition-transform">
+                            <span class="text-8xl">🎙️</span>
+                        </div>
+                        <div class="relative z-10">
+                            <h4 class="text-stone-500 font-black text-[10px] uppercase tracking-[0.3em] mb-8 flex items-center gap-3">
+                                <span class="w-8 h-[1px] bg-stone-700"></span> Skrip Narasi (VO)
+                            </h4>
+                            <p id="display-narration" class="narration-display text-2xl md:text-3xl font-medium text-stone-100 italic leading-snug">
+                                "Halo anak-anak hebat! Selamat datang di Kelas 5..."
+                            </p>
+                        </div>
+                        <div class="mt-12 flex items-center gap-6">
+                            <div class="bg-stone-800 px-4 py-2 rounded-xl border border-stone-700/50">
+                                <span class="text-[9px] font-black text-stone-500 uppercase block mb-0.5">Durasi Estimasi</span>
+                                <span class="text-xs font-bold text-white uppercase">45 - 60 Detik</span>
+                            </div>
+                            <div class="bg-stone-800 px-4 py-2 rounded-xl border border-stone-700/50">
+                                <span class="text-[9px] font-black text-stone-500 uppercase block mb-0.5">Mood Audio</span>
+                                <span class="text-xs font-bold text-white uppercase">Ceria & Upbeat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Hook & Metadata -->
+                <div class="lg:col-span-4 space-y-8">
+                    
+                    <!-- Hook Card -->
+                    <div class="bg-amber-50 p-8 rounded-[2.5rem] border border-amber-100">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-3 h-3 bg-amber-400 rounded-full animate-pulse"></span>
+                            <h4 class="text-amber-800 font-black text-[10px] uppercase tracking-widest">The Hook (3 Detik Emas)</h4>
+                        </div>
+                        <p id="display-hook" class="text-xl font-extrabold text-stone-800 leading-tight">"Apa sih harapan murid kelas 5 di tahun ajaran baru ini? Jawabannya bikin terharu!"</p>
+                    </div>
+
+                    <!-- Instagram Kit -->
+                    <div class="bg-white p-8 rounded-[3rem] shadow-sm border border-stone-100 space-y-8">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <h4 class="font-black text-stone-800 text-[10px] uppercase tracking-widest">Caption Instagram</h4>
+                                <button onclick="copyToClipboard('display-caption')" class="text-[9px] bg-stone-900 text-white px-3 py-1.5 rounded-lg hover:scale-105 transition-all font-bold uppercase">Salin</button>
+                            </div>
+                            <textarea id="display-caption" readonly class="w-full h-48 text-xs text-stone-500 bg-stone-50/50 border border-stone-100 rounded-2xl p-5 resize-none focus:outline-none custom-scrollbar leading-relaxed"></textarea>
+                        </div>
+
+                        <div>
+                            <h4 class="font-black text-stone-800 text-[10px] uppercase tracking-widest mb-4">Hashtags</h4>
+                            <div id="display-hashtags" class="text-[10px] font-mono text-stone-400 bg-stone-50 p-4 rounded-xl border border-stone-100 leading-loose"></div>
+                        </div>
+
+                        <div class="pt-6 border-t border-stone-100">
+                            <div id="display-cta" class="bg-amber-100 text-amber-900 px-6 py-4 rounded-2xl text-center text-xs font-black uppercase tracking-widest cursor-default">
+                                Ajakan Interaksi
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Production Tip -->
+                    <div class="bg-stone-50 p-8 rounded-[2.5rem] border border-stone-100">
+                        <h4 class="text-stone-400 font-black text-[10px] uppercase tracking-widest mb-4">Tips Kreatif</h4>
+                        <p class="text-[11px] text-stone-600 leading-relaxed font-medium">
+                            Gunakan pencahayaan alami (sinar matahari dari jendela) untuk memberikan kesan hangat dan tulus dalam video. Hindari penggunaan filter yang berlebihan.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="max-w-7xl mx-auto px-6 mt-16 text-center border-t border-stone-100 pt-10">
+        <p class="text-[10px] font-black text-stone-300 uppercase tracking-[0.5em]">Kreativitas Tanpa Batas • SDN 1 Sukapura 2026</p>
+    </footer>
+
+    <script>
+        const kontenData = {
+            1: {
+                title: "Berburu Harta Karun Kelas Baru",
+                goal: "Mengenal lingkungan kelas melalui eksplorasi aktif.",
+                hook: "\"Hari pertama sekolah nggak harus tegang! Yuk lihat keseruan murid kelas 5 berburu harta karun di kelas baru!\"",
+                scenes: [
+                    "Murid memasuki kelas dengan ekspresi antusias (Handheld dynamic shot).",
+                    "Guru membagikan amplop petunjuk kepada kelompok.",
+                    "POV murid mencari sudut baca, papan informasi, dan lemari.",
+                    "Ekspresi kemenangan/tos antar kelompok yang berhasil."
+                ],
+                narration: "Lewat permainan sederhana ini, anak-anak mengenal lingkungan kelas sambil belajar kerja sama. Mengenal setiap sudut adalah langkah awal untuk merasa betah belajar selama satu tahun penuh!",
+                cta: "Ketik 'SERU' kalau kamu mau coba!",
+                caption: "Tahun ajaran baru dimulai dengan penuh semangat! 🎉 Hari ini murid kelas 5 belajar mengenal lingkungan kelas melalui kegiatan berburu harta karun. Selain seru, kegiatan ini membantu mereka memahami fungsi setiap sudut kelas dan melatih kerja sama tim. Semoga menjadi awal yang menyenangkan untuk belajar sepanjang tahun. 📚✨",
+                hashtags: "#MPLS #MasaPengenalanLingkunganKelas #Kelas5SD #GuruKreatif #SDN1Sukapura",
+                chart: [95, 40, 80, 50, 90]
+            },
+            2: {
+                title: "Pohon Harapan Kelas 5",
+                goal: "Membangun visi dan motivasi diri siswa.",
+                hook: "\"Apa sih harapan murid kelas 5 di tahun ajaran baru ini? Jawabannya bikin terharu!\"",
+                scenes: [
+                    "Close-up guru membagikan kertas berbentuk daun warna-warni.",
+                    "Handheld shot murid sedang menulis dengan serius/senyum.",
+                    "Time-lapse atau cut-to-cut penempelan daun di batang pohon kertas.",
+                    "Beberapa murid membacakan harapan mereka ke arah kamera."
+                ],
+                narration: "Setiap anak punya mimpi yang luar biasa. Dengan menuliskan harapan ini, kita membantu mereka merancang masa depan dan memberikan target positif selama belajar di kelas 5. Mari kita dukung bersama!",
+                cta: "Tulis harapanmu di komentar ya!",
+                caption: "Setiap anak memiliki impian yang ingin diraih. 🌳✨ Melalui Pohon Harapan, murid belajar menyampaikan cita-cita dan target mereka selama satu tahun ke depan. Semoga setiap harapan yang ditulis menjadi motivasi untuk terus berkembang dan berprestasi. Aamiin. 🤲📖",
+                hashtags: "#PohonHarapan #MPLK2026 #Kelas5Hebat #GuruInspiratif #SDN1Sukapura",
+                chart: [30, 95, 40, 70, 85]
+            },
+            3: {
+                title: "Kenalan Seru Lewat Bola Nama",
+                goal: "Ice breaking dan membangun keakraban.",
+                hook: "\"Masih malu kenalan di hari pertama? Coba permainan sederhana ini!\"",
+                scenes: [
+                    "Wide shot seluruh kelas membentuk lingkaran besar.",
+                    "Slow-motion bola dilempar dari satu murid ke murid lain.",
+                    "Medium shot murid memperkenalkan diri dan hobi uniknya.",
+                    "Cut-to-cut tawa dan tepuk tangan serempak di akhir sesi."
+                ],
+                narration: "Belajar saling mengenal membuat suasana kelas lebih nyaman dan menyenangkan. Karena belajar bukan hanya soal buku, tapi juga soal membangun hubungan yang baik antar sesama teman.",
+                cta: "Permainan kenalan apa yang pernah kamu coba?",
+                caption: "Hari pertama sekolah jadi lebih seru dengan permainan Bola Nama! ⚽ Anak-anak belajar mengenal teman baru, membangun rasa percaya diri, dan menciptakan suasana kelas yang hangat. Karena belajar akan lebih menyenangkan ketika dimulai dengan kebersamaan. 😊",
+                hashtags: "#HariPertamaSekolah #MPLKSD #Kelas5SD #BelajarMenyenangkan #SDN1Sukapura",
+                chart: [60, 50, 90, 95, 95]
+            },
+            4: {
+                title: "Tur Kelas & Kesepakatan Bersama",
+                goal: "Menanamkan budaya positif dan disiplin mandiri.",
+                hook: "\"Rahasia kelas yang nyaman ternyata dimulai dari kesepakatan bersama!\"",
+                scenes: [
+                    "Guru memimpin murid berjalan mengelilingi area kelas.",
+                    "Murid duduk melingkar mendiskusikan aturan ideal mereka.",
+                    "Guru menulis poin-poin kesepakatan di papan tulis.",
+                    "Murid menandatangani atau mencap jempol pada poster kesepakatan."
+                ],
+                narration: "Ketika aturan dibuat bersama, murid akan lebih bertanggung jawab menjalankannya. Ini bukan sekadar aturan, ini adalah janji kita bersama untuk menciptakan lingkungan belajar yang aman dan nyaman.",
+                cta: "Setuju nggak kalau aturan kelas dibuat bersama?",
+                caption: "Kelas yang nyaman lahir dari komitmen bersama. 🤝 Hari ini murid kelas 5 belajar menyusun kesepakatan kelas sebagai panduan selama satu tahun ke depan. Semoga tercipta lingkungan belajar yang aman, nyaman, dan menyenangkan bagi semua. 🌟",
+                hashtags: "#BudayaPositif #MPLK #SekolahDasar #GuruPenggerak #SDN1Sukapura",
+                chart: [80, 85, 60, 70, 40]
+            },
+            5: {
+                title: "Tantangan Tim Hebat Kelas 5",
+                goal: "Melatih kolaborasi dan pemecahan masalah.",
+                hook: "\"Bukan soal siapa yang paling pintar, tapi siapa yang bisa bekerja sama dengan baik!\"",
+                scenes: [
+                    "Murid dibagi ke kelompok kecil dengan yel-yel mereka.",
+                    "Tantangan menyusun puzzle atau memindahkan benda.",
+                    "Interaksi intens (berdiskusi, mencoba, gagal, mencoba lagi).",
+                    "Penampilan yel-yel kelompok terbaik dengan penuh semangat."
+                ],
+                narration: "Kolaborasi adalah keterampilan penting yang akan terus dilatih selama belajar di kelas 5. Di sini kita belajar bahwa kemenangan tim lebih berharga daripada kehebatan individu. Semangat tim hebat!",
+                cta: "Tag teman yang paling kompak diajak kerja sama!",
+                caption: "Semangat kebersamaan menjadi bekal penting di tahun ajaran baru. 💪 Melalui Tantangan Tim Hebat, murid belajar bekerja sama, berkomunikasi, dan saling menghargai pendapat teman. Kegiatan sederhana yang memberikan pengalaman belajar bermakna. 🎉",
+                hashtags: "#Teamwork #Kelas5Hebat #MPLK2026 #PendidikanKarakter #SDN1Sukapura",
+                chart: [70, 60, 95, 80, 90]
+            }
+        };
+
+        let dnaChart;
+
+        function initChart() {
+            const ctx = document.getElementById('dnaChart').getContext('2d');
+            dnaChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Eksplorasi', 'Karakter', 'Kolaborasi', 'Komunikasi', 'Kesenangan'],
+                    datasets: [{
+                        label: 'Profil DNA Konten',
+                        data: [50, 50, 50, 50, 50],
+                        backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                        borderColor: '#1c1917',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#1c1917',
+                        pointBorderColor: '#fff',
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e7e5e4' },
+                            grid: { color: '#e7e5e4' },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false },
+                            pointLabels: {
+                                font: {
+                                    family: 'Plus Jakarta Sans',
+                                    size: 10,
+                                    weight: '800'
+                                },
+                                color: '#a8a29e'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updateDisplay(id) {
+            const data = kontenData[id];
+            
+            // UI Switch effect
+            const contentArea = document.getElementById('content-area');
+            contentArea.style.opacity = '0';
+            
+            // Update Active Tabs
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('tab-active', 'text-stone-500'));
+            document.getElementById(`tab-${id}`).classList.add('tab-active');
+
+            setTimeout(() => {
+                document.getElementById('display-title').innerText = data.title;
+                document.getElementById('display-goal').innerText = `Tujuan: ${data.goal}`;
+                document.getElementById('display-hook').innerText = data.hook;
+                document.getElementById('display-narration').innerText = `"${data.narration}"`;
+                document.getElementById('display-caption').value = data.caption;
+                document.getElementById('display-hashtags').innerText = data.hashtags;
+                document.getElementById('display-cta').innerText = data.cta;
+
+                // Build Storyboard
+                const storyboardContainer = document.getElementById('storyboard-list');
+                storyboardContainer.innerHTML = '';
+                data.scenes.forEach((scene, index) => {
+                    const div = document.createElement('div');
+                    div.className = "p-5 bg-stone-50 rounded-2xl border border-stone-100 flex gap-4 items-start hover:bg-white transition-all";
+                    div.innerHTML = `
+                        <div class="bg-stone-900 w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-black text-white shrink-0">${index + 1}</div>
+                        <p class="text-xs text-stone-600 leading-relaxed pt-1 font-medium">${scene}</p>
+                    `;
+                    storyboardContainer.appendChild(div);
+                });
+
+                // Update Chart
+                dnaChart.data.datasets[0].data = data.chart;
+                dnaChart.update();
+
+                contentArea.style.opacity = '1';
+            }, 300);
+        }
+
+        function copyToClipboard(id) {
+            const el = document.getElementById(id);
+            el.select();
+            document.execCommand('copy');
+            
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "TERSALIN!";
+            btn.classList.replace('bg-stone-900', 'bg-green-600');
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.replace('bg-green-600', 'bg-stone-900');
+            }, 2000);
+        }
+
+        window.onload = () => {
+            initChart();
+            updateDisplay(1);
+        };
+    </script>
+</body>
+</html>
